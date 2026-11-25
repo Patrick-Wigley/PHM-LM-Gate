@@ -1,6 +1,8 @@
 \documentclass[twocolumn]{article}
 \usepackage{parskip} % For breaking up paragraphs (otherwise was causing indents)
 \usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{tabularx}
 
 \title{PHM-Gating Using System-One}
 \author{}
@@ -12,7 +14,7 @@
 \onecolumn
 \maketitle
 \begin{abstract}
-    Machine and Health and Prognostics have been introducing Large Langagauge Models for qualitative\dots
+    Machine and Health and Prognostics have been introducing Large Language Models for qualitative\dots
 
 \end{abstract}
 
@@ -21,7 +23,6 @@
 % Paper Main Body
 \twocolumn
 
-
 \section{Introduction}
 
 Large Language Models (LLMs) have been gaining traction in the domain of smart manufacturing,
@@ -29,17 +30,312 @@ for their multi-modal task execution, generalization, reasoning and their decisi
 natural language. Specifically, LLMs are being employed in-conjunction with Prognosis and Health
 Management (PHM) systems; PHM harnesses machine learning architectures and techniques to provide
 statistics and quantitative insights regarding a machine's state. PHM-LM extends the latter, by
-constituting a diverse reasoning layer grounded in industrial and vendor knowledge. [https://www.sciencedirect.com/science/article/pii/S2666546826002521]
+constituting a diverse reasoning layer grounded in industrial and vendor knowledge. 
+% This shouldn't be in related work, keep related work similar to False-Postive reduction and SYS1 for trivial tasks (for energy and time reduction)
+PHM-LM is a moderately novel research area, 
+with the integration of LLMs for ingesting telemetry data and interpreting vendor and domain knowledge. 
+Harnessing LLMs in-conjunction with PHM system enables complex task execution 
+such as maintenance logging, automated rescheduling, metadata-applied fault diagnosis and more.
+\cite{BENBOUZID2026100926} \cite{REN2026156} \cite{Maghanaki2026}
 
-Natural language processing requires a thorough understanding of the complexities in linguistics, such as syntax, pragmatics, semantics. These complexities present ambiguity. For example, when judging the validity of a machine PHM alerts using qualitative data, language processing such as pragmatic inference is required, to deduce the implicit meanings behind the statistics and diagnostics reports. Additionally, to map external information such as the machine’s historical maintenance logs into this judgment, contextual modulation is required whereby external facts influence the semantic weight behind specific words and phrases, such as reframing “critical failure” to “a known benign fault”. Natural language processors are typically employed for this task, utilising self-attention mechanisms to contextualise the vector representations of tokens in the input sequence against all the other token’s vectorised representations, within the corresponding sequence. Furthermore, decoders (GPT-based architectures) enable autoregression, effectively granting models the ability to apply a chain of thought (system two), generating decisions, and then reiterate over its own said decisions, effectively enabling a multi-pass configuration. Although, for trivial PHM alert validity classification, excessive computation, token generation and CoT can be wasteful. Especially if classification is for example, a simple matter of determining if historical maintenance logs mention this recurring fault being benign due to an existing, known benign temporal recondition to the machines setup.
+Natural language processing requires a thorough understanding of the complexities in linguistics, 
+such as syntax, pragmatics, semantics. These complexities present ambiguity. For example, when judging 
+the validity of a machine PHM alerts using qualitative data, language processing such as pragmatic inference 
+is required, to deduce the implicit meanings behind the statistics and diagnostics reports. Additionally, to 
+map external information such as the machines historical maintenance logs into this judgment, contextual
+modulation is required whereby external facts influence the semantic weight behind specific words and phrases, 
+such as reframing “critical failure” to “a known reoccurring benign fault”. 
+Natural language processors are typically employed for this task, utilising positional encoding and self-attention mechanisms 
+including the Query, Key and Value projection matrices, discussed in the original All You Need Is Attention []. 
+This technique is what effectively allows tokens within the corresponding sequence to communicate
+their meanings and relations amongst one another, linguistically. 
+Furthermore, decoders (GPT-based architectures) enable auto-regression, effectively granting models the ability to 
+apply a Chain of Thought (CoT), generating decisions, free-text and then reiterate over its own said decisions, 
+effectively enabling a multi-pass configuration; 
+This architecture is often referred to as system two.
+Although, for trivial PHM alert triage, excessive 
+computation, token generation and CoT can be wasteful and often disproportionate to the small instinctive judgment at hand. 
+Especially if classification is for example, a simple matter of 
+determining if historical maintenance logs mention this recurring fault being benign
+due to an existing, known benign temporal recondition to the machines' setup. 
+%Moved from literature review, the identified problem domain extends this paragraph
+Relevantly, Future works in corresponding literature mention works towards a quintessential PHM-LM deployment 
+attributing an optimization within the amount of compute. 
+With a reduction in energy and latency caveats.
+\cite{CHEN2025} \cite{REN2026156} \cite{Yu2025}
+
+
+
+System-One Models have been emerging at an exponential rate, since Typesafe released Jev on the 25th September 2026. 
+These models show a promising compatibility within automation, attributable to their single pass, non-autoregressive nature; 
+Providing calibrated, non-generative decision-making. Therefore, yielding a system with minimalist energy consumption, low latency and no hallucination. 
+% TODO - How are the probabilities heads attached, where are they attached? NOT JUST ENCODERS CAN HAVE DECODER BASED SYS1
+These models often work by attaching probabilities heads to the logits of the NOT JUST encoder (BERT, ModernBERT RoBERTA), mapping probabilities to a schema. 
+Common schemas are: 1. choice with multiple criteria, 2. Noul, 3. score…
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{media/phm-gate.png}
+    \caption{A Qualitative and Quantitative Based PHM-Gating Architecture}
+    \label{fig:A Qualitative and Quantitative Based PHM-Gating Architecture}
+\end{figure}
+
+
+Thus, all the aforementioned brings us to the idea behind PHM-Gating, the core of this study. Our research contribution is an 
+investigation towards the application of a system-one model as an interim component. 
+Acting as quick qualitative-measured gating mechanism,
+for PHM alert triage.
+
+The motivation is energy and latency reduction 
+by preventing evidently benign alerts from being escalated, elucidated by the machine's metadata;
+Contrary, a system-two model would spend excessive time and autoregressive compute, being often disproportionate to the
+small judgment at hand. 
+
+
+For this, we benchmark various model candidates including two different system-one models and a system-two model, 
+in the application of false-positive and false-negative filtering and PHM telemetry triage using qualitative information. 
+We finetune both system-one models for this simulated scenario, to determine
+
+
+The sections in this paper are as follows: Section 
+
+
+
+
+
 
 
 
 \section{Related Work}
+To our knowledge, system-one models have not yet been integrated as a PHM alert triage.
+Although, there are many related works in the mitigation of false-positives and false-negatives\dots
+
+%Discuss other techniques to remove false positives, using XAI, statitistcs 
+False-positives and false-negatives in PHM systems are a renown implication, 
+throwing off predictive maintenance scheduling accuracy. 
+A surplus of related literature discuss addressing accuracy implications.
+The standard approach is in the preprocessing;
+Technique such as Class rebalancing with upsampling using SMOTE, or downsampling using RUS \cite{wernerdevargas2023imbalanced},
+to reduce class bias.
+Feature engineering is vastly common practice,
+including discriminative analysis
+providing a means of effective and efficient feature selection by importance,
+revealing feature redundancy and dominance (multicollinearity), 
+providing anticipated overfitting culprits,
+and noise filtering.
+Frequently PCA, LDA, are used for preliminary discrimination tasks, to improve predictors on the respective dataset
+\cite{app14083337} \cite{DATAMINING101002}
+
+
+A fusion on models is discussed, using a second stage classifier
+in conjunction to the anomaly detector, to validate the of anomaly scoring \cite{LOPEZ2023101957}.
+
+
+
+
+% Discuss lack in trasparency with False-Positive & False-Negative validity within PHM systems.
+\cite{app15094898} discusses the lack of 
+discussion and disclosure 
+towards the distribution between faulty and non-faulty instances 
+within the common model testing. 
+With a lack of confusion matrices and AUC, 
+it hinders the decisive evaluation of false positives and false negatives.
+Therefore, with this investigation we attempt to critically evaluate 
+the overall metrics. 
+Additionally, we will investigate a comparison using a balanced vs imbalanced dataset,
+to determine performance in both settings.
+
+
+
+
+% Keep looking for literature somewhere discussing free text having an influence on PHM alerts
+Generally, literature does not discuss factoring in the qualitative data 
+towards PMH validation. Thus, leaving PHM systems blinded to 
+
+
+A culpret for false-positives and false-negatives is generalisation. 
+
+
+%Dicuss these in the context of acheiving speed, energy reduction and no hallucinatiosn,
+%look at others benchmarks
+%Also, discuss using laya or kev for finetuning on specific purposes, and beating Jev
+
+
+
+
+\section{Methodology and Material}
+
+\subsection{Simulated Testing Environment}
+For this study, we devised a simulation environment with synthetic, quantitative PHM alerts packed with synthetic machine metadata 
+% What else was in there?
+including quantitative historical maintenance logs, for that particular machine in question. 
+This qualitative information consists of a mixture of noise and viable reason(s) to classify a PHM alert 
+with labels “Escalate” or “Suppress”;
+Supposedly, the interim subsystem would have this information through procedures such as Retrieval Augmented Generation (RAG), 
+pulling from vendor databases or knowledge graphs.
+
+This embodies the idea shown in Figure~\ref{fig:A Qualitative and Quantitative Based PHM-Gating Architecture}, whereby a sequential pipeline would have an interim component filtering or relabelling redundant PHM alerts,
+before reaching the engineers or an LLM. 
+The objective is to test model candidates on the triage categorization of incoming alerts, when contextualizing between the alert and corresponding metadata.
+Table~\ref{tab:Reason Codes for Either Suppressing or Escalating an Alert} Conveys the reasons for PHM triage …
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c c}
+        Reason Code & Label  \\
+        \hline
+        Not Surpassed Waiver & Benign \\
+        Known Issue & Benign \\
+        New Subsystem & Suppress \\
+        
+    \end{tabular}
+    \caption{Reason Codes for Either Suppressing or Escalating an Alert}
+    \label{tab:Reason Codes for Either Suppressing or Escalating an Alert}
+\end{table}
+
+
+- Discuss the examples generated to test generalization (seen vs unseen triages)
+- Discuss hardware in Kaggle (Tesla T4 GPUs)
+
+- Talk about the different fault types
+- Talk about testing contextual modulation
+
+
+A successful candidate will outperform the rest.
+We determine if there is a tradeoff between latency and accuracy.
+
+
+\subsubsection{Distillation}
+%Reason based distillation\dots
+
+%then insert rest
+
+
+
+
+
+
+
+\subsection{Model Candidates and Finetuning}
+Using our PHM alert triage simulation, 
+we interchange three categorically distinctive model candidates for benchmarking.
+These are: Laya, Kev-4B and GemmaX.
+% 
+The model candidates and their distinction are denoted in Table~\ref{tab:Models Taxonomy}.
+
+
+The purpose of these selected models is to determine speed and accuracy performance 
+using  system-one models with different backbones from the BART architecture,
+contrary to a generic system-two pocessing auto-regression. 
+
+\begin{table}[htbp]
+    \centering
+    \caption{Model Candidates Taxonomy}
+    \begin{tabularx}{\columnwidth}{c X c}
+        Model & Architecture & Training Recipe \\
+        \hline
+        Kev & System-One decoder backbone (Qwen3.5-4B) & LoRA \\
+        Laya & System-One encoder backbone (ModernBERT) &  RFCD \\
+        Gemma & System-Two &  receipe.... \\
+        
+    \label{tab:Models Taxonomy}
+    \end{tabularx}
+\end{table}
+
+
+For a comprehensive review, we include base forms of Laya and Kev, and their finetuned variations, 
+along with the out-the-box Gemma model. 
+All finetuning and testing was performed on Kaggle, using their Tesla T4 GPUs, with 16GB VRAM.
+
+\subsubsection{Reinforcement LCD}
+
+
+% Discuss background regarding finetuning in methodology of corresponding models
+Laya and Jev models are trained through a processing of Reinforcement Learning for Calibrated Decisions (RLCD),
+which is a technique introduced by Typesafe on their debute of Jev. 
+Since, open-sourced replications using this technique have emerged, 
+such as eve-rlcd, clef, OpenJev, CLM-8B and the more popular Laya.
+
+- Talk training time
+
+We ran Laya Finetune over 5 Epochs with a standardised learning rate of 5e-5 
+
+Continue here (search): why use a learning rate of 5e-5 with laya?
+
+- R2 Regulation with weight decay of 0.05
+
+%Continue reading
+https://arxiv.org/html/2610.33775v2
+
+
+\subsubsection{LoRA}
+We selected Kev-4B, just compatible with Kaggle's 16GB VRAM 
+
+% Methodology should be JUST METHODS and MATIERIAL
+% MOVE BELOW TO DICUSSION SECTION - SAME WITH DISCUSSIONS ON RLCD. 
+The application of LoRA enables Kev's backbone Qwen3.5-4B to be finetuned optimally, refactoring only a fraction of the models
+weights, retaining originality, 
+While this improves training efficency, 
+% Ideal for versatile, ambigous metadata!
+it also helps mitigate loss in the model's generalization ability (forgetting).
+This is incredible ideal considering the versatility of maintenance logs.
+
+This maybe where a model such as Laya falls short. We prepared for generalization inference this testing with "seen" and "not seen" 
+scenarios.
+
+- Talk training time
+- 2 epochs 
+
+% talk training times,
+
+\subsubsection{Hyper Parameters}
+
+
+
+\section{Results}
+% Then just discuss benchmarks
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c c}
+        Model & Score \\
+        \hline
+        Laya-Base & score \\
+        Laya-Finetuned & score \\
+        
+    \end{tabular}
+    \caption{Benchmarks - PHM-Triage Gating}
+\end{table}
+
+
+
+
+\subsection{Imbalanced vs Balanced}
+Considering discussions from
+https://www.mdpi.com/2076-3417/15/9/4898
+We trained and tested Laya on an imbalanced version of the dataset, 
+naturally when using real-world data, 
+this can be the case
+without upsampling such as SMOTE 
+or downsampling majority classes. 
+
+
+
+\section{Discussion}
+% Should mention this being model & vendor agnostic
+
+\subsection{Latency}
+
+\subsection{Generalisation}
+Laya may struggle,
+generalisation is critical, 
+especially considering that
+typically, training data on PHM systems are severly imbalanced, favouring normal operating data samples
+
+
 \newpage
 
-
-\section{References}
+\bibliographystyle{plain}
+\bibliography{references}
 https://arxiv.org/html/2407.06023v3
 
 \end{document}
