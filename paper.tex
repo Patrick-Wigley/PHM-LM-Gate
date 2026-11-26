@@ -25,6 +25,27 @@
 
 \section{Introduction}
 
+
+% New 
+% The Major Problem 
+% PHM alerts release false-positives and false-negatives, which have real costs
+
+
+% The Missing Opportunity - The context that assists in explainability for an alert (beign reconfigurations, known quirks, recent repairs)
+% Already exist in the form of mainenance logs, but are never seen nor used within the PHM alert pipeline
+
+
+% An opening or System-One - LLMs are far to slow and energy inefficient for small triage tasks,
+% 
+
+% Our contributions - We benchmark system-one models and a system-two model for handling 
+% machine alert traige, we finetune both Laya and Kev to determine if they can improve in accuracy,
+% we also test generalizablity. 
+
+
+
+
+
 Large Language Models (LLMs) have been gaining traction in the domain of smart manufacturing,
 for their multi-modal task execution, generalization, reasoning and their decision-making on 
 natural language. Specifically, LLMs are being employed in-conjunction with Prognosis and Health
@@ -66,12 +87,20 @@ With a reduction in energy and latency caveats.
 
 
 
-System-One Models have been emerging at an exponential rate, since Typesafe released Jev on the 25th September 2026. 
+Since Typesafe released Jev on the 25th September 2026, 
+system-One models have been emerging,
+exhibited exceptionally efficient decision and routing task execution.
 These models show a promising compatibility within automation, attributable to their single pass, non-autoregressive nature; 
-Providing calibrated, non-generative decision-making. Therefore, yielding a system with minimalist energy consumption, low latency and no hallucination. 
+Providing calibrated, non-generative decision-making. 
+Therefore, yielding a system with minimalist energy consumption, 
+low latency 
+and no hallucination. 
 % TODO - How are the probabilities heads attached, where are they attached? NOT JUST ENCODERS CAN HAVE DECODER BASED SYS1
-These models often work by attaching probabilities heads to the logits of the NOT JUST encoder (BERT, ModernBERT RoBERTA), mapping probabilities to a schema. 
+These models often work by attaching probabilities heads to the logits of 
+the NOT JUST encoder (BERT, ModernBERT RoBERTA), 
+mapping probabilities to a schema. 
 Common schemas are: 1. choice with multiple criteria, 2. Noul, 3. score…
+
 
 \begin{figure}[htbp]
     \centering
@@ -81,9 +110,9 @@ Common schemas are: 1. choice with multiple criteria, 2. Noul, 3. score…
 \end{figure}
 
 
-Thus, all the aforementioned brings us to the idea behind PHM-Gating, the core of this study. Our research contribution is an 
+Thus, the aforementioned presents an opportunity, PHM-Gating, the core of this study. Our research contribution is an 
 investigation towards the application of a system-one model as an interim component. 
-Acting as quick qualitative-measured gating mechanism,
+Serving quick qualitative-measured gating mechanics,
 for PHM alert triage.
 
 The motivation is energy and latency reduction 
@@ -97,8 +126,7 @@ in the application of false-positive and false-negative filtering and PHM teleme
 We finetune both system-one models for this simulated scenario, to determine
 
 
-The sections in this paper are as follows: Section 
-
+To our knowledge, system-one models have not yet been integrated as a PHM alert triage.
 
 
 
@@ -107,11 +135,10 @@ The sections in this paper are as follows: Section
 
 
 \section{Related Work}
-To our knowledge, system-one models have not yet been integrated as a PHM alert triage.
-Although, there are many related works in the mitigation of false-positives and false-negatives\dots
+
 
 %Discuss other techniques to remove false positives, using XAI, statitistcs 
-False-positives and false-negatives in PHM systems are a renown implication, 
+False-positives and false-negatives in PHM systems is a renown problem, 
 throwing off predictive maintenance scheduling accuracy. 
 A surplus of related literature discuss addressing accuracy implications.
 The standard approach is in the preprocessing;
@@ -121,8 +148,8 @@ Feature engineering is vastly common practice,
 including discriminative analysis
 providing a means of effective and efficient feature selection by importance,
 revealing feature redundancy and dominance (multicollinearity), 
-providing anticipated overfitting culprits,
-and noise filtering.
+providing anticipation for overfitting,
+and noise reduction.
 Frequently PCA, LDA, are used for preliminary discrimination tasks, to improve predictors on the respective dataset
 \cite{app14083337} \cite{DATAMINING101002}
 
@@ -219,12 +246,20 @@ We determine if there is a tradeoff between latency and accuracy.
 \subsection{Model Candidates and Finetuning}
 Using our PHM alert triage simulation, 
 we interchange three categorically distinctive model candidates for benchmarking.
-These are: Laya, Kev-4B and GemmaX.
+These are: Laya, Kev-4B and Qwen3-4B.
 % 
 The model candidates and their distinction are denoted in Table~\ref{tab:Models Taxonomy}.
 
 
-The purpose of these selected models is to determine speed and accuracy performance 
+- Using qwen3-4b On singular gpu (removing pci bottle necks and being fair)
+
+
+The variation enables a comprehensive insight into performances
+amongst the alternative architectures; 
+As our benchmark is not primarily a measurement
+of speed and accuracy, 
+also a additional measurement into the generalizability 
+selected models is to determine speed and accuracy performance 
 using  system-one models with different backbones from the BART architecture,
 contrary to a generic system-two pocessing auto-regression. 
 
@@ -236,7 +271,7 @@ contrary to a generic system-two pocessing auto-regression.
         \hline
         Kev & System-One decoder backbone (Qwen3.5-4B) & LoRA \\
         Laya & System-One encoder backbone (ModernBERT) &  RFCD \\
-        Gemma & System-Two &  receipe.... \\
+        Gemma & System-Two & No Training \\
         
     \label{tab:Models Taxonomy}
     \end{tabularx}
@@ -269,13 +304,13 @@ https://arxiv.org/html/2610.33775v2
 
 
 \subsubsection{LoRA}
-We selected Kev-4B, just compatible with Kaggle's 16GB VRAM 
+Kev-4B is a 
 
 % Methodology should be JUST METHODS and MATIERIAL
 % MOVE BELOW TO DICUSSION SECTION - SAME WITH DISCUSSIONS ON RLCD. 
 The application of LoRA enables Kev's backbone Qwen3.5-4B to be finetuned optimally, refactoring only a fraction of the models
 weights, retaining originality, 
-While this improves training efficency, 
+While this improves training efficiency, 
 % Ideal for versatile, ambigous metadata!
 it also helps mitigate loss in the model's generalization ability (forgetting).
 This is incredible ideal considering the versatility of maintenance logs.
@@ -331,6 +366,11 @@ generalisation is critical,
 especially considering that
 typically, training data on PHM systems are severly imbalanced, favouring normal operating data samples
 
+
+\subsection{Limitations}
+
+- Messy logs?
+- 
 
 \newpage
 
