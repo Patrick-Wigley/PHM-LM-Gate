@@ -1,6 +1,7 @@
 .vscode/
 
 models/
+old/
 
 # Paper Stuff
 *.aux
