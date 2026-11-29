@@ -6,7 +6,7 @@
 \usepackage{tabularx}
 
 \title{A Novel PHM Alert Triage - Benchmarking System One Models for Technical Language Processing}
-\author{}
+\author{Patrick Wigley, Harry Yu}
 \date{\today}
 
 \begin{document}
@@ -17,9 +17,9 @@
 \begin{abstract}
 A vendors maintenance and machine metadata is rich with insights and intuition regarding the machine's current state.
 Considering the emergence of system-one, single-pass decision models, and the long-lasting nuance of highly frequent 
-false alarms in machine and health prognosis, we challenge the application of a system-one decision models for machine 
-alert triage. This study reveals the novelty and many challenges system-one models face as classifiers for technical 
-language processing
+false alarms in prognosis and health management, we challenge the application of a system-one decision models for machine 
+alert triage. This study reveals the novelty and many challenges system-one models face as technical language processing 
+classifiers.
 \end{abstract}
 
 
@@ -30,19 +30,117 @@ language processing
 \section{Introduction}
 % STILL UNDER WORKS
 
-% 1. PHM and false alarms
+% 1. PHM 
+Prognostics and Health Management (PHM) 
+advances operational machinery 
+using statistics and machine learning techniques,
+such as pattern recognition for anomaly detection, 
+classification for fault diagnosis, 
+and regression for forecasting.
+PHM systems provide quantifiable insights 
+for the monitored machinery;
+The most common metric is Remaining Useful Life, 
+computed utilising regression techniques over the input features.
+Secondly, degradation scoring is often manifested as a Health Index metric,
+computed by normalising the output of a loss function, after smoothing using a moving average, 
+essentially mapping a machine's abnormality state into an intuitive percentage (e.g. 100\% health, 45\% health).
+The latter metrics provides engineers and operators an insight into the trends of their machine,
+importantly yielding a stronger anticipation for the next requiring maintenance procedure, and in-advanced scheduling. 
+
+
+While behavioural analysis and informative machine-state alerts are incredibly useful,
+there are some deriving downfalls 
+inflicting burdens upon operators and engineers.
+% 2. Highly Frequent False Alarms
 Benign alarms
 and alarm floods 
+are a renown problem spanning across many domains,
+including predictive maintenance.
+False Alarm severally erodes 
+reliability and trustworthiness,
+skewing operators judgement 
+with a "cry wolf" effect.
+Additionally, 
+alarm flooding overwhelms operators,
+leaving no choice but to dismiss highly frequent
+alarms \cite{AlarmFloodingOpenProblems}.
+% The Gap - Qualitative Data 
+PHM systems measuring strictly quantitative data, 
+are left in the dark to the 
+measurable insights embedded within qualitative data.
+Thus, incapable of factoring in machine and vendor operational metadata,
+such as temporal reconfigurations like a warm-up phase.
+Information regarding the root-cause behind emerging alarms are often described 
+within maintenance and operational logs.
+Therefore, this information only becomes available and measurable through means of Natural Language Processing (NLP).
+
+Since the release of the transformer architecture, 
+parallelisable token encoding and decoding
+and effective token sequence attention mechanisms, 
+NLP has developed at an exponential rate.
+
+
+In particular, 
+predictive maintenance and PHM systems,
+carrying out statistics and machine learning procedures are 
+thus incapable of factoring in machine and vendor operational metadata, 
+which renders the alarm benign or severe.
 
 
 
+% Maintenance Logs - PHM Unlocking Contextual Knowledge
 
+measuring a machine strictly quantitatively can and does  
+detrimenting workflow
 
 
 %What is PHM
-Prognostics and Health Management (PHM) is ...
+% Prognostics and Health Management (PHM) is ...
 
-Recently, NLP has applications in this domain, ... 
+% Emmerging Application Of NLP in Predictive Maintenace (General)
+Recently, Natural Language Processing has applications in this domain, ... 
+% CONDENSE THIS DOWN
+% Natural Language processors in PHM/CBM
+% Talk about NLP, LLMs extnd this, with the transformer architecture enabling natural language encoding and decoding.
+% Natrual Language Processing has been
+% Large Language Models (LLMs) have been gaining reserach interest in the domain of smart manufacturing,
+% for their multi-modal task execution, generalisation, reasoning and their decision-making on 
+% natural language. Specifically, LLMs are being employed in-conjunction with Prognosis and Health
+% Management (PHM) systems; PHM harnesses machine learning architectures and techniques to provide
+% statistics and quantitative insights regarding a machine's state. PHM-LM extends the latter, by
+% constituting a diverse reasoning layer grounded in industrial and vendor knowledge. 
+% % This shouldn't be in related work, keep related work similar to False-Postive reduction and SYS1 for trivial tasks (for energy and time reduction)
+% PHM-LM is a moderately novel research area, 
+% with the integration of LLMs for ingesting telemetry data and interpreting vendor and domain knowledge. 
+% Harnessing LLMs in-conjunction with PHM system enables complex task execution 
+% such as maintenance logging, automated rescheduling, metadata-applied fault diagnosis and more.
+% \cite{BENBOUZID2026100926} \cite{REN2026156} \cite{Maghanaki2026}
+
+
+
+The aforementioned, proposed a curiosity
+for the application of instinctive, single-pass system-one models
+as NLP classifiers
+and their response to Technical Language Processing (TLP), 
+as for an alert triage using a vendors existing machine metadata.
+In this study, we challenge 
+
+Additional motivation is energy and latency reduction 
+by preventing evidently benign alerts from being escalated, elucidated by the machine's metadata;
+Contrary, a system-two model would spend excessive time and autoregressive compute, being often disproportionate to the
+small judgment at hand. 
+% Mentioning of inefficiency
+Future works in corresponding literature mention works towards a quintessential 
+PHM-LM % NOT PRIOR MENTIONED THIS TOPIC - AMBIGIOUS ABBREVIATION
+deployment 
+attributing an optimization within the amount of compute. 
+With a reduction in energy and latency caveats.
+\cite{CHEN2025} \cite{REN2026156} \cite{Yu2025}
+
+
+
+
+
 
 
 % New Layout
@@ -80,7 +178,7 @@ Common schemas are: 1. choice with multiple criteria, 2. Noul, 3. score…
 % Our contributions - We benchmark system-one models and a system-two model for handling 
 % machine alert traige, we finetune both Laya and Kev to determine if they can improve in accuracy,
 % we also test generalizablity. 
-We attempt to bring a machines qualtiative data
+We attempt to bring a machines qualitative data
 for the triage of a predictors alerts. 
 
 
@@ -92,10 +190,6 @@ investigation towards the application of a system-one model as an interim compon
 Serving quick qualitative-measured gating mechanics,
 for PHM alert triage.
 
-The motivation is energy and latency reduction 
-by preventing evidently benign alerts from being escalated, elucidated by the machine's metadata;
-Contrary, a system-two model would spend excessive time and autoregressive compute, being often disproportionate to the
-small judgment at hand. 
 
 
 For this, we benchmark various model candidates including two different system-one models and a system-two model, 
@@ -109,9 +203,10 @@ We finetune both system-one models for this simulated scenario, to determine
 \subsection{Contributions}
 1. A first look into system one models for PHM alert triage
 
-2. Benchmark different system one models and a system-two model on a synthetic dataset including machine maintenance logs
+2. Benchmark different system one models and a system-two model on a synthetic dataset for contextual modulation amongst
+machine maintenance logs and alerts.
 
-3. A measure of generalisability and adaptability when running inference on technical language  
+3. A measure of generalisability and adaptability when running inference on unseen TLP
 
 
 
@@ -221,12 +316,12 @@ for benchmarks, evaluations and applications in alternate domains:
 
 
 % Patient triage \cite{Sys1PatientTriage}, 
-Industrial benchmarks reaveal system one models matching the accuracy of frontier system-two models,
+Industrial benchmarks reveal system one models matching the accuracy of frontier system-two models,
 in a fraction of the time, 
 yielding an alternative with lower token expenditure and latency.
 
 
-which proved to increase accuracy when fused with predictors
+Which proved to increase accuracy when fused with predictors
 Additional research applies calibrated system-one models 
 for security triage,
 defensive prompt-injection mechanisms, 
@@ -283,26 +378,6 @@ especially within engineering applications.
 % -------------------------------------------- OLD BELOW - Not relevant 
 
 
-% CONDENSE THIS DOWN
-% Natural Language processors in PHM/CBM
-% Talk about NLP, LLMs extnd this, with the transformer architecture enabling natural language encoding and decoding.
-% Natrual Language Processing has been
-% Large Language Models (LLMs) have been gaining traction in the domain of smart manufacturing,
-% for their multi-modal task execution, generalisation, reasoning and their decision-making on 
-% natural language. Specifically, LLMs are being employed in-conjunction with Prognosis and Health
-% Management (PHM) systems; PHM harnesses machine learning architectures and techniques to provide
-% statistics and quantitative insights regarding a machine's state. PHM-LM extends the latter, by
-% constituting a diverse reasoning layer grounded in industrial and vendor knowledge. 
-% % This shouldn't be in related work, keep related work similar to False-Postive reduction and SYS1 for trivial tasks (for energy and time reduction)
-% PHM-LM is a moderately novel research area, 
-% with the integration of LLMs for ingesting telemetry data and interpreting vendor and domain knowledge. 
-% Harnessing LLMs in-conjunction with PHM system enables complex task execution 
-% such as maintenance logging, automated rescheduling, metadata-applied fault diagnosis and more.
-% \cite{BENBOUZID2026100926} \cite{REN2026156} \cite{Maghanaki2026}
-% Relevantly, Future works in corresponding literature mention works towards a quintessential PHM-LM deployment 
-% attributing an optimization within the amount of compute. 
-% With a reduction in energy and latency caveats.
-% \cite{CHEN2025} \cite{REN2026156} \cite{Yu2025}
 
 
 
@@ -380,27 +455,27 @@ especially within engineering applications.
 \subsection{Simulation Environment}
 For this study, we devised a simulation environment 
 using a bespoke, synthetically generated dataset.
-For this, we used Claude Sonnet 5.5, with medium effort. 
-This technique, often employed 
-
-The finalised dataset was concluded with three prompts,
-
-
-PHM alerts come packages with corresponding machine metadata,
+We obtained the dataset using black-box distillation,
+leveraging knowledge from Anthropic proprietary LLM Claude Sonnet 5.5, with medium effort. 
+This technique, treats training as a teacher and student environment, 
+where Claude (teacher) generates a learning environment, 
+for the students (our candidates).
+%The finalised dataset was concluded with three prompts,
+PHM alerts are packaged with corresponding machine metadata,
 % What else was in there?
 including an ongoing alert 
-and qualitative historical MWO, operational logs and generic non-related noise
-for that particular machine in question. 
+and qualitative historical MWO, operational logs 
+and generic noise not related to the question.
 The mixture of noise and viable reason(s) to classify a PHM alert 
 presents a challenging scenario for the decision models,
 measuring their ability to filter irrelevancy 
-and successfully match root-cause (with benign annotation) to the emerging alert;
+and successfully link prior MWOs (such as a benign annotation) to the emerging alert;
 Each package is represented as the state.
- 
 As for question structuring, 
-we opted for the choice typed-primitive,
-mapping the triage into a binary criterion:
-"ESCALATE" and "SUPPRESS"\dots
+we opted for a consistent choice typed-primitive,
+mapping the triage template into a binary criterion:
+"ESCALATE" and "SUPPRESS", effectively creating a 
+binary classification problem.
 We have a variety of 
 theoretical vendor declared rules,
 for suppressing or escalating an alert;
@@ -427,7 +502,7 @@ for a secondary,
 machine state and historically informed decision. 
 This ideology pertains to state-based alarm suppression 
 and information linking, 
-as discussed within ISA standards \cite{alford2019isa}
+as discussed within ISA standards \cite{alford2019isa}.
 
 
 % filtering or relabelling redundant PHM alerts,
@@ -439,9 +514,17 @@ as discussed within ISA standards \cite{alford2019isa}
     \begin{tabular}{c c}
         Reason Code & Label  \\
         \hline
-        Not Surpassed Waiver & Benign \\
         Known Issue & Benign \\
-        New Subsystem & Suppress \\
+        Annotated Benignly & Benign \\
+        Anticipated Fault & Benign \\
+
+        No History & Escalate \\
+        Recurrence Post Fix & Escalate \\
+        Exceeds Benign Declared Metric & Escalate \\
+        New Fault Location & Escalate \\
+        Waiver Expired & Escalate \\
+        New Subsystem & Escalate \\
+
         
     \end{tabular}
     \caption{Reason Codes for Either Suppressing or Escalating an Alert}
@@ -455,15 +538,25 @@ as discussed within ISA standards \cite{alford2019isa}
 
 \subsection{Model Candidates and Finetuning}
 
-
-Using the test portion of the PHM alert triage dataset, 
-we interchange three categorically distinctive model candidates
-for the comparison.
-These are: Laya, Kev-4B and Qwen3-4B.
-The model candidates and their distinction are denoted in Table~\ref{tab:Models Taxonomy}.
+Kev and Laya
+are trained using the supervised binary classification 
+problem scenario.
 
 
 
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\columnwidth}{c X c}
+        Model & Architecture & Training Recipe \\
+        \hline
+        Kev & System-One decoder backbone (Qwen3.5-4B) & LoRA \\
+        Laya & System-One encoder backbone (ModernBERT) &  RFCD \\
+        Qwen3-4B & System-Two & No Training \\
+        
+    \end{tabularx}
+    \caption{Model Taxonomy}
+    \label{tab:Models Taxonomy}
+\end{table}
 
 
 - Using qwen3-4b On singular gpu (removing pci bottle necks and being fair)
@@ -473,52 +566,42 @@ The variation enables a comprehensive insight into performances
 amongst the alternative architectures; 
 As our benchmark is not primarily a measurement
 of speed and accuracy, 
-also a additional measurement into the generalisability 
-selected models is to determine speed and accuracy performance 
-using system-one models with different backbones from the BART architecture,
-contrary to a generic system-two possessing auto-regression. 
+we additionally measurement into the generalisability of the MWO;
+During inference, 
+model candidates are presented with
+seen and unseen
+log phrasing, and alert phrasing. 
 
-\begin{table}[htbp]
-    \centering
-    \caption{Model Candidates Taxonomy}
-    \begin{tabularx}{\columnwidth}{c X c}
-        Model & Architecture & Training Recipe \\
-        \hline
-        Kev & System-One decoder backbone (Qwen3.5-4B) & LoRA \\
-        Laya & System-One encoder backbone (ModernBERT) &  RFCD \\
-        Qwen3-4B & System-Two & No Training \\
-        
-    \label{tab:Models Taxonomy}
-    \end{tabularx}
-\end{table}
+% selected models is to determine speed and accuracy performance 
+% using system-one models with different backbones from the BART architecture,
+% contrary to a generic system-two possessing auto-regression. 
+
 
 
 
 We include base forms of Laya and Kev, and their finetuned variations, 
-along with the out-the-box Gemma model. 
-All finetuning and testing was performed on Kaggle, using their Tesla T4 GPUs, with 16GB VRAM.
-
-
+and we include a system-two model,
+% Not fair - Need to train the system-two model also. And ideally use another system-two model
+out-the-box Qwen3-4B model. 
 For the training, evaluation and testing
 we utilised
 the Tesla T4 GPUs
 available on Kaggle,
 possessing 14GB VRAM,
 
-Structurally, the training dataset was manipulated
-to fit training schemas for Laya and Jev,  
 
 
-\subsubsection{Reinforcement LCD}
+\subsubsection{RLCD}
 
 
 % Discuss background regarding finetuning in methodology of corresponding models
-Layas training architecture 
-is a replication of the 
-RLCD training 
+% Layas training architecture 
+% is a replication of the 
+% RLCD training 
 
-models are trained through a processing of Reinforcement Learning for Calibrated Decisions (RLCD),
+Laya is trained through a processing of Reinforcement Learning for Calibrated Decisions (RLCD),
 which is a technique introduced by Typesafe on their debute of Jev. 
+RLCD enables 
 Since, open-sourced replications using this technique have emerged, 
 such as eve-rlcd, clef, OpenJev, CLM-8B and the more popular Laya.
 
@@ -534,6 +617,15 @@ Continue here (search): why use a learning rate of 5e-5 with laya?
 https://arxiv.org/html/2610.33775v2
 
 
+Structurally, the training dataset was manipulated
+to fit training schemas for Laya, 
+retaining same data. 
+Laya %and OpenJev and others if wish...
+require state, question and expected (or gold) 
+pairs for each training sample
+
+
+
 \subsubsection{LoRA}
 Kev-4B is a 
 
@@ -543,11 +635,9 @@ The application of LoRA enables Kev's backbone Qwen3.5-4B to be finetuned optima
 weights, retaining originality, 
 While this improves training efficiency, 
 % Ideal for versatile, ambigous metadata!
-it also helps mitigate loss in the model's generalization ability (forgetting).
+it also helps mitigate loss in the model's generalisability (forgetting).
 This is incredible ideal considering the versatility of maintenance logs.
 
-This maybe where a model such as Laya falls short. We prepared for generalization inference this testing with "seen" and "not seen" 
-scenarios.
 
 Hyper Parameters
 
@@ -561,12 +651,20 @@ Hyper Parameters
 - Discuss the examples generated to test generalization (seen vs unseen triages)
 - Talk about the different fault types
 - Talk about testing contextual modulation
+- Utilising Macro-F1 for assessing accuracy on all classes
 
 
 
 
+\section{Experiments}
 
-\section{Results}
+Using the test portion of the PHM alert triage dataset, 
+we interchange three categorically distinctive model candidates
+for the comparison.
+These are: Laya, Kev-4B and Qwen3-4B.
+The model candidates and their distinction are denoted in Table~\ref{tab:Models Taxonomy}.
+
+
 % Then just discuss benchmarks
 \begin{table}[h]
     \centering
@@ -633,17 +731,21 @@ due to an existing, known benign temporal recondition to the machines' setup.
 Laya may struggle,
 generalisation is critical, 
 especially considering that
-typically, training data on PHM systems are severly imbalanced, favouring normal operating data samples
+typically, training data on PHM systems are severely imbalanced, favouring normal operating data samples
+
+Kev and other models training via means of LoRA may preveal, retaining prior knowledge and terminology
 
 
 \subsection{Limitations}
 
 Several Limitations bound the conclusions...
 
-- Messy logs?
-- Purely synthetically generated dataset - No referencing from real-world samples, purely hypothetical scenarios. Will not capture 
--   All/naturally occurring maintenance work orders
+- Versatility of TLP 
+
+- Purely synthetically generated dataset - No referencing from real-world samples, purely hypothetical scenarios. Will not capture All/naturally occurring maintenance work orders
+
 - This work is incredibly novel, and false negatives reduction should be priority in critical machinery systems.
+
 - We do not test state of the art sys2 models, we test kev-4B (qwen4b backbone) vs qwen4b raw with autoregression
 
 % Qwen3 Hallucinated
