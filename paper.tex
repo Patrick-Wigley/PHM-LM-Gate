@@ -70,36 +70,87 @@ are left in the dark to the
 measurable insights embedded within qualitative data.
 Thus, incapable of factoring in machine and vendor operational metadata,
 such as temporal reconfigurations like a warm-up phase.
-Information regarding the root-cause behind emerging alarms are often described 
+Information regarding the root-cause behind emerging alarms 
+are often elucidated
 within maintenance and operational logs.
 Therefore, this information only becomes available and measurable through means of Natural Language Processing (NLP).
 
 Since the release of the transformer architecture, 
 parallelisable token encoding and decoding
-and effective token sequence attention mechanisms, 
-NLP has developed at an exponential rate.
+attainable through effective token sequence attention mechanisms, 
+Impressive Natrual Language Processing (NLP) has been enabled, 
+and is still developing at an exponential rate.
+Consequentially, a growing research topic,
+Prognosis and Health Management Large Models (PMH-LM)
+constitutes a quantitative and qualitative processing hybrid.
+Harnessing LMs in-conjunction with PHM system enables complex task execution 
+such as maintenance logging, automated rescheduling, metadata-applied fault diagnosis and more.
+\cite{BENBOUZID2026100926} \cite{REN2026156} \cite{Maghanaki2026}
+
+% Mentioning of inefficiency of sys2 in this application
+Future works in corresponding PMH-LM literature mention 
+NLP necessitating an optimisation,
+attributing a reduction within the amount of compute. 
+Addressing energy and latency inefficiencies, 
+with mass token processing.
+% CHECK, do they also mention hallucination caveats with autoregression
+\cite{CHEN2025} \cite{REN2026156} \cite{Yu2025}
+Therefore, the latter 
+shifted our lens towards
+models performing single pass, calibrated decisions,
+recently taking the name System-One.
+Contrary, to a system-two model spending excessive time and autoregressive compute, being often disproportionate to the
+small judgment at hand. 
 
 
-In particular, 
-predictive maintenance and PHM systems,
-carrying out statistics and machine learning procedures are 
-thus incapable of factoring in machine and vendor operational metadata, 
-which renders the alarm benign or severe.
+% An opening or System-One - LLMs are far to slow and energy inefficient for small triage tasks,
+Since Typesafe released Jev on the 25th September 2026, 
+System-One models have been emerging,
+exhibited exceptionally efficient decision and routing task execution.
+These models show a promising compatibility within automation, 
+attributable to their single pass, non-autoregressive nature; 
+Providing calibrated, non-generative decision-making. 
+Therefore, yielding a system with minimalist energy consumption, 
+low latency 
+and no hallucination. 
+Calibrated decisions work by attaching probabilities heads to the logits of 
+the NOT JUST encoder (BERT, ModernBERT RoBERTA), 
+mapping probabilities to a schema. 
+Common schemas are: 1. choice with multiple criteria, 2. Noul, 3. score…
+% CONTINUE 
+
+
+The aforementioned, proposed a curiosity
+for the application of instinctive, single-pass system-one models
+as NLP classifiers
+and their response to Technical Language Processing (TLP), 
+as for an alert triage using a vendors existing machine metadata.
+Our methodology for comparison, is to benchmark various model candidates including two different system-one models and a system-two model, 
+in the application of false-positive and false-negative filtering and PHM telemetry triage using qualitative information. 
+We finetune both system-one models for this simulated scenario, to determine
 
 
 
-% Maintenance Logs - PHM Unlocking Contextual Knowledge
+% In particular, 
+% predictive maintenance and PHM systems,
+% carrying out statistics and machine learning procedures are 
+% thus incapable of factoring in machine and vendor operational metadata, 
+% which renders the alarm benign or severe.
 
-measuring a machine strictly quantitatively can and does  
-detrimenting workflow
 
 
-%What is PHM
-% Prognostics and Health Management (PHM) is ...
+% % Maintenance Logs - PHM Unlocking Contextual Knowledge
 
-% Emmerging Application Of NLP in Predictive Maintenace (General)
-Recently, Natural Language Processing has applications in this domain, ... 
-% CONDENSE THIS DOWN
+% measuring a machine strictly quantitatively can and does  
+% detrimenting workflow
+
+
+% %What is PHM
+% % Prognostics and Health Management (PHM) is ...
+
+% % Emmerging Application Of NLP in Predictive Maintenace (General)
+% Recently, Natural Language Processing has applications in this domain, ... 
+% % CONDENSE THIS DOWN
 % Natural Language processors in PHM/CBM
 % Talk about NLP, LLMs extnd this, with the transformer architecture enabling natural language encoding and decoding.
 % Natrual Language Processing has been
@@ -112,30 +163,6 @@ Recently, Natural Language Processing has applications in this domain, ...
 % % This shouldn't be in related work, keep related work similar to False-Postive reduction and SYS1 for trivial tasks (for energy and time reduction)
 % PHM-LM is a moderately novel research area, 
 % with the integration of LLMs for ingesting telemetry data and interpreting vendor and domain knowledge. 
-% Harnessing LLMs in-conjunction with PHM system enables complex task execution 
-% such as maintenance logging, automated rescheduling, metadata-applied fault diagnosis and more.
-% \cite{BENBOUZID2026100926} \cite{REN2026156} \cite{Maghanaki2026}
-
-
-
-The aforementioned, proposed a curiosity
-for the application of instinctive, single-pass system-one models
-as NLP classifiers
-and their response to Technical Language Processing (TLP), 
-as for an alert triage using a vendors existing machine metadata.
-In this study, we challenge 
-
-Additional motivation is energy and latency reduction 
-by preventing evidently benign alerts from being escalated, elucidated by the machine's metadata;
-Contrary, a system-two model would spend excessive time and autoregressive compute, being often disproportionate to the
-small judgment at hand. 
-% Mentioning of inefficiency
-Future works in corresponding literature mention works towards a quintessential 
-PHM-LM % NOT PRIOR MENTIONED THIS TOPIC - AMBIGIOUS ABBREVIATION
-deployment 
-attributing an optimization within the amount of compute. 
-With a reduction in energy and latency caveats.
-\cite{CHEN2025} \cite{REN2026156} \cite{Yu2025}
 
 
 
@@ -143,34 +170,23 @@ With a reduction in energy and latency caveats.
 
 
 
-% New Layout
-% The Major Problem 
-% PHM alerts release false-positives and false-negatives, which have real costs
-Persistent problems in PHM are false positives and false negatives, ... 
 
 
-% The Missing Opportunity - The context that assists in explainability for an alert (beign reconfigurations, known quirks, recent repairs)
-% Already exist in the form of mainenance logs, but are never seen nor used within the PHM alert pipeline
-Machine learning and statistics 
-present incredible insights
-into a machines trends, 
-although predominantly quantitatively.
+% % New Layout
+% % The Major Problem 
+% % PHM alerts release false-positives and false-negatives, which have real costs
+% Persistent problems in PHM are false positives and false negatives, ... 
 
 
-% An opening or System-One - LLMs are far to slow and energy inefficient for small triage tasks,
-Since Typesafe released Jev on the 25th September 2026, 
-system-One models have been emerging,
-exhibited exceptionally efficient decision and routing task execution.
-These models show a promising compatibility within automation, 
-attributable to their single pass, non-autoregressive nature; 
-Providing calibrated, non-generative decision-making. 
-Therefore, yielding a system with minimalist energy consumption, 
-low latency 
-and no hallucination. 
-Calibrated decisions work by attaching probabilities heads to the logits of 
-the NOT JUST encoder (BERT, ModernBERT RoBERTA), 
-mapping probabilities to a schema. 
-Common schemas are: 1. choice with multiple criteria, 2. Noul, 3. score…
+% % The Missing Opportunity - The context that assists in explainability for an alert (beign reconfigurations, known quirks, recent repairs)
+% % Already exist in the form of mainenance logs, but are never seen nor used within the PHM alert pipeline
+% Machine learning and statistics 
+% present incredible insights
+% into a machines trends, 
+% although predominantly quantitatively.
+
+
+
 
 
 
@@ -178,23 +194,15 @@ Common schemas are: 1. choice with multiple criteria, 2. Noul, 3. score…
 % Our contributions - We benchmark system-one models and a system-two model for handling 
 % machine alert traige, we finetune both Laya and Kev to determine if they can improve in accuracy,
 % we also test generalizablity. 
-We attempt to bring a machines qualitative data
-for the triage of a predictors alerts. 
 
 
+% Thus, the aforementioned presents an opportunity, PHM-Gating, the core of this study. Our research contribution is an 
+% investigation towards the application of a system-one model as an interim component. 
+% Serving quick 
+
+%qualitative-measured gating mechanics,
 
 
-
-Thus, the aforementioned presents an opportunity, PHM-Gating, the core of this study. Our research contribution is an 
-investigation towards the application of a system-one model as an interim component. 
-Serving quick qualitative-measured gating mechanics,
-for PHM alert triage.
-
-
-
-For this, we benchmark various model candidates including two different system-one models and a system-two model, 
-in the application of false-positive and false-negative filtering and PHM telemetry triage using qualitative information. 
-We finetune both system-one models for this simulated scenario, to determine
 
 
 
@@ -600,7 +608,7 @@ possessing 14GB VRAM,
 % RLCD training 
 
 Laya is trained through a processing of Reinforcement Learning for Calibrated Decisions (RLCD),
-which is a technique introduced by Typesafe on their debute of Jev. 
+which is a technique introduced by Typesafe on their debut of Jev. 
 RLCD enables 
 Since, open-sourced replications using this technique have emerged, 
 such as eve-rlcd, clef, OpenJev, CLM-8B and the more popular Laya.
@@ -724,6 +732,14 @@ due to an existing, known benign temporal recondition to the machines' setup.
 % Could mention this being model & vendor agnostic here - if it is? 
 
 
+\subsection{Future Work}
+% This is simply a matter of changing programmatic functionality which follows the probabilities, rather then triage, relabel
+This work is incredibly novel, and false negatives reduction should be priority in critical machinery systems.
+A more practical application would be a relabelling rather than a dismissal of all alerts. 
+Attaching relevant MWOs to an alert would suffice for pointing engineers to the potential root-cause described 
+within the vendors messy textual data. 
+
+
 
 \subsection{Latency}
 
@@ -743,8 +759,6 @@ Several Limitations bound the conclusions...
 - Versatility of TLP 
 
 - Purely synthetically generated dataset - No referencing from real-world samples, purely hypothetical scenarios. Will not capture All/naturally occurring maintenance work orders
-
-- This work is incredibly novel, and false negatives reduction should be priority in critical machinery systems.
 
 - We do not test state of the art sys2 models, we test kev-4B (qwen4b backbone) vs qwen4b raw with autoregression
 
