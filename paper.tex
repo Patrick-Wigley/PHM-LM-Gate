@@ -16,7 +16,7 @@
 \maketitle
 \begin{abstract}
 A vendors maintenance and machine metadata is rich with insights and intuition regarding the machine's current state.
-Considering the emergence of system-one, single-pass decision models, and the long-lasting nuance of highly frequent 
+Considering the emergence of system-one decision models, and the long-lasting nuance of highly frequent 
 false alarms in prognosis and health management, we challenge the application of a system-one decision models for machine 
 alert triage. This study reveals the novelty and many challenges system-one models face as technical language processing 
 classifiers.
@@ -79,7 +79,7 @@ Therefore, this information only becomes available and measurable through means 
 Since the release of the transformer architecture, 
 parallelisable token encoding and decoding
 attainable through effective token sequence attention mechanisms, 
-Impressive Natural Language Processing (NLP) has been enabled, 
+Impressive Natural Language Processors has been enabled, 
 and is still developing at an exponential rate.
 Consequentially, a growing research topic,
 Prognosis and Health Management Large Models (PMH-LM)
@@ -98,26 +98,31 @@ with mass token processing.
 \cite{CHEN2025} \cite{REN2026156} \cite{Yu2025}
 Therefore, the latter 
 shifted our lens towards
-models performing single pass, calibrated decisions,
+models performing direct calibrated decisions,
 recently taking the name System-One.
-Contrary, to a system-two model spending excessive time and autoregressive compute, being often disproportionate to the
-small judgment at hand. 
+Contrary, to a system-two model spending excessive time and thinking compute, being often disproportionate to the
+small judgement at hand. 
 
 
 % 5. An opening for System-One - LLMs are far to slow and energy inefficient for small triage tasks,
 Since Typesafe released Jev on the 25th September 2026, 
-System-One models have been emerging,
+system-one models have been emerging,
 exhibited exceptionally efficient decision and routing task execution.
 These models show a promising compatibility within automation, 
-attributable to their single pass, non-autoregressive nature; 
-Providing calibrated, non-generative decision-making. 
+attributable to their restrictive token generation; 
+Providing calibrated, direct decision-making, without a Chain of Thought (CoT). 
 Therefore, yielding a system with minimalist energy consumption, 
 low latency 
 and no hallucination. 
-Calibrated decisions work by attaching probabilities heads to the logits of 
-the NOT JUST encoder (BERT, ModernBERT RoBERTA), 
-mapping probabilities to a schema. 
-Common schemas are: 1. choice with multiple criteria, 2. Noul, 3. score…
+System one models work by mapping 
+the logits (probabilties) 
+from the underlying encoder or decoder architecture
+to decision head schemas.
+The standard, primitive schemas are: 
+(i) choice, multiple criterion options in an unordered structure (nominal), 
+(ii) noul, used for binary probabilities (e.g. yes or no answers),
+(iii) score, similar to choice with criterion, the distinction being ordinality, 
+therefore criterion answers can be described on a scale, useful for progression.
 % CONTINUE 
 
 % 6. Introduction Tie-ing/
@@ -126,10 +131,11 @@ for the application of instinctive, single-pass system-one models
 as NLP classifiers
 and their response to Technical Language Processing (TLP), 
 as for an alert triage using a vendors existing machine metadata.
-Our methodology for comparison, is to benchmark various model candidates including two different system-one models and a system-two model, 
-in the application of false-positive and false-negative filtering and PHM telemetry triage using qualitative information. 
+Our methodology establishes a benchmark consisting of various model candidates including two different system-one models and a system-two model, 
+in the application of false-positive and false-negative filtering and PHM telemetry triage 
+using information deriving from a theoretical qualitative-based database. 
 We finetune both system-one models for this simulated scenario, to determine
-
+the suitability.
 
 
 
@@ -347,7 +353,7 @@ pulling from vendor databases or knowledge graphs.
 \end{figure}
 This embodies the idea shown in Figure~\ref{fig:Theoretical Application For PHM-Alert Triage}, 
 whereby a PHM pipeline would be extended 
-with a qualtiative measurement component,
+with a qualitative measurement component,
 applying contextual modulation between the alert and MWO 
 for a secondary, 
 machine state and historically informed decision. 
@@ -386,9 +392,56 @@ as discussed within ISA standards \cite{alford2019isa}.
 
 \subsection{Model Candidates and Finetuning}
 
-Kev and Laya
-are trained using the supervised binary classification 
-problem scenario.
+
+% Using the test portion of the PHM alert triage dataset, 
+For our scenario of PHM alert triage,
+we selected recently popular, open-sourced system-one models,
+Kev and Laya. 
+They're both system-one, 
+the generating logits normalised through the softmax are strictly for the probability output 
+- This process is without preliminary CoT token generation.
+Distinctions between these two system-one models 
+lay within their architectural components;
+Kev, developed and released by Jared Palmer in public domain under apache-2.0 licensing, available on GitHub \cite{kev-4b-docs},
+is decoder based, with Qwen3.5 backbone, 
+% causal: Attention is unidirectional - A word can only look backwards at predessor words, (cannot see future words)
+with a causal self-attention mechanism (masked).
+We selected the Kev-4B variant, possessing a parameter size of 4B, and a context window size of 8192 tokens.
+Laya is built and released by engineers at ConvAI Innovations, also available in public domain under apache-2.0, 
+weights can be pulled from Hugging Face \cite{laya-docs}
+is encoder-based,
+with a bi-directional self-attention mechanism (unmasked),
+allowing tokens to communicate forwards and backwards. 
+Laya has two standard encoder bases:
+(i) ModernBERT being the purely English variant with 2T training tokens, 
+(ii) mmBERT, a multilingual variant covering 1800 languages, with 3T+ training tokens. 
+We selected the Laya-English variant, as our generated dataset is purely written in English language. 
+This particular model variant has a parameter size of 421M, and a context window size of 512 tokens. 
+
+
+For an additional comparison, 
+we selected a system-two, autoregressive model 
+possessing CoT capabilities.
+The system-two candidate we opted for was Qwen3.5-4B, 
+the exact same backbone as Kev-4B. 
+This was a measurement of CoT significance within the application 
+of our relatively small and trivial decision task. 
+Answers was obtained using regular expression 
+and an initial system-prompt with guidance on decision-answer formatting.
+
+% Using qwen3-4b On singular gpu (removing pci bottle necks and being fair)
+
+
+
+During benchmarks, 
+we interchange these three categorically distinctive model candidates
+collecting their decision label $\hat{y}$
+with the corresponding truth label $y$.
+Table~\ref{tab:Models Taxonomy} summarises the architecture behind 
+selected model candidates and training recipes. 
+Section~\ref{subsec:LoRA} and Section~\ref{subsec:RLCD} discusses training recipes 
+and our hyperparameter configurations used within this study.
+
 
 
 
@@ -407,25 +460,21 @@ problem scenario.
 \end{table}
 
 
-- Using qwen3-4b On singular gpu (removing pci bottle necks and being fair)
 
+% What is the level of noise within the dataset?
 
-The variation enables a comprehensive insight into performances
-amongst the alternative architectures; 
-As our benchmark is not primarily a measurement
-of speed and accuracy, 
-we additionally measurement into the generalisability of the MWO;
-During inference, 
-model candidates are presented with
-seen and unseen
-log phrasing, and alert phrasing. 
+Structurally, the training dataset was manipulated
+to fit training schemas for Laya, and Kev
+retaining same data, 
+though accounting for 
+%and OpenJev and others if wish...
+the necessitating structure consisting of state, question and expected (or gold) 
+pairs for each training sample.
+
 
 % selected models is to determine speed and accuracy performance 
 % using system-one models with different backbones from the BART architecture,
 % contrary to a generic system-two possessing auto-regression. 
-
-
-
 
 We include base forms of Laya and Kev, and their finetuned variations, 
 and we include a system-two model,
@@ -438,80 +487,186 @@ available on Kaggle,
 possessing 14GB VRAM,
 
 
+\subsubsection{LoRA: Low Rank Adapters}
+\label{subsec:LoRA}
 
-\subsubsection{RLCD}
+Kev-4B is our other system-one candidate.  
+The application of LoRA enables Kev's backbone Qwen3.5-4B to be finetuned optimally, 
+refactoring only the weights of an adapter.
+The models original weights are frozen, and withheld from weight manipulation,
+retaining originality.
+% Ideal for versatile, ambigous metadata!
+Therefore, this technique significantly mitigates loss in the model's generalisability (forgetting).
+This is incredible ideal considering the versatility of maintenance logs and natural language.
 
+We opted for a conservative learning rate of 2e-5 starting from the base checkpoint, 
+running over two epochs,
+to preventing mass forgetting, and overfitting. 
+Using Kaggle's Tesla T4 with a VRAM capacity of 16GB,
+we restricted batch size to 2, 
+and set a gradient accumulation of 4, 
+matching Kev-4B standard samples per optimizer of 8 per step
+\cite{kev-4b-docs}.
+Additionally, we utilise dtype brain floating-point of 16bit (2 bytes capacity),
+this is another conservative measure contrary to floating-point 32bit, considering VRAM capacity limitations. 
+Brain floating-points were initially developed for Tensor Processing Units, 
+though is highly adapted and accepted by most modern GPU hardware,
+including manufacturers NVIDIA, AMD, INTEL.
+
+
+
+\subsubsection{RLCD: Reinforcement Learning for Calibrated Decisions}
+\label{subsec:RLCD}
+
+% Continue Reading https://laya.studio/glossary/rlcd & Hitchhikers Guide
 
 % Discuss background regarding finetuning in methodology of corresponding models
 % Layas training architecture 
 % is a replication of the 
 % RLCD training 
 
-Laya is trained through a processing of Reinforcement Learning for Calibrated Decisions (RLCD),
-which is a technique introduced by Typesafe on their debut of Jev. 
-RLCD enables 
-Since, open-sourced replications using this technique have emerged, 
-such as eve-rlcd, clef, OpenJev, CLM-8B and the more popular Laya.
+Laya, is trained through a processing of Reinforcement Learning for Calibrated Decisions (RLCD);
+Typesafe mention RLCD usage for their Jev, although proprietary techniques are not entirely disclosed.
+The open-sourced Laya adopts an RLCD approach deriving from public research.
+RLCD enables a reward-based feedback loop 
+that not only factors in answer correctness, but also the confidence. 
+Therefore, having a strong linear correlation in the positive progression of probability accuracy and certitude.
+% Calibration increases trustworthiness. A modelt that is 70% sure, should get 7/10 correct
+This training process yields calibration, whereby a predictor that is 70\% confident shall be correct 7/10 times,
+warranting trustworthiness, validity and reliability within the predictor's confidence score.
+% In langchain:
+Making Laya an ideal component for alert triage within a larger system depicted in Figure~\ref{fig:Theoretical Application For PHM-Alert Triage},
+dynamically rerouting a decision to an engineer or PHM-LM 
+when lacking the appropriate level of confidence.
 
-- Talk training time
+As for hyperparameters, during finetuning 
+a low encoder learning rate of 1e-5 was applied in conjunction with a moderately fast decision head learning rate of 5e-5, running over 5 epochs.
+The lowered encoder learning rate ensures the ModernBERT encoder backbone retains originality in token and language understanding,
+while the decision head component is adapted strongly to specialising in our problem domain. 
+Each epoch checkpoint was saved, and as improvements dramatically halted, we pulled back to reduce overfitting.
+% Laya is roughly 10x smaller then Kev-4B
+As Laya is significantly smaller than Kev-4B, 
+we set 16 samples per optimiser step, fitting well on 16GB VRAM 
+when applying gradient check pointing.
+% Discuss weight decay (L2 Regulation) to prevent overfitting
+R2 Regulation with weight decay of 0.05 \dots
 
-We ran Laya Finetune over 5 Epochs with a standardised learning rate of 5e-5 
+% INCLUDE THIS IN DISCUSSION:
+% It would be interesting to investigate tuning the learning rate up a little bit to see if we can adapt the ModernBERT backbone to new "Technical Langauge" 
+% more, given a dataset heavily rich in technical langauge. - Though our current dataset scenario doesnt use a lot of technical language (e.g.: abbreviations, accroymns)
 
-Continue here (search): why use a learning rate of 5e-5 with laya?
 
-- R2 Regulation with weight decay of 0.05
+% - Talk training time
+
+% We ran Laya Finetune over 5 Epochs with a standardised learning rate of 5e-5 
+
+% Continue here (search): why use a learning rate of 5e-5 with laya?
+
 
 %Continue reading
-https://arxiv.org/html/2610.33775v2
+% https://arxiv.org/html/2610.33775v2
 
-
-Structurally, the training dataset was manipulated
-to fit training schemas for Laya, 
-retaining same data. 
-Laya %and OpenJev and others if wish...
-require state, question and expected (or gold) 
-pairs for each training sample
-
-
-
-\subsubsection{LoRA}
-Kev-4B is a 
-
-% Methodology should be JUST METHODS and MATIERIAL
-% MOVE BELOW TO DICUSSION SECTION - SAME WITH DISCUSSIONS ON RLCD. 
-The application of LoRA enables Kev's backbone Qwen3.5-4B to be finetuned optimally, refactoring only a fraction of the models
-weights, retaining originality, 
-While this improves training efficiency, 
-% Ideal for versatile, ambigous metadata!
-it also helps mitigate loss in the model's generalisability (forgetting).
-This is incredible ideal considering the versatility of maintenance logs.
-
-
-Hyper Parameters
-
-- Talk training time
-- 2 epochs 
 
 % talk training times,
 
 
-\subsection{Measurements}
-- Discuss the examples generated to test generalization (seen vs unseen triages)
+\subsection{Benchmarking}
+
+\subsubsection{Test}
+The variation enables a comprehensive insight into performances
+amongst the alternative architectures; 
+As our benchmark is not primarily a measurement
+of speed and accuracy, 
+we additionally measurement into the generalisability of TLP and diverse MWO;
+Assessing how well the models learned 
+the ?semantical? dynamics within the MWO and Alert triage problem,
+
+
+% TODO - Rerun benchmark with: 
+% 50 new tests with edge cases described in paragraph below
+% GET ALL DATA - Get all results ESPECIALLY PROBABILITIES! conf AND answer conf and everything else.
+
+Further testing on the models
+relevant selectivity during contextual modulation 
+is evaluated utilising 
+50 deliberately crafted 
+edge cases. 
+We challenge the model candidates with the following scenarios:
+(i) Machine data leakage, a highly likely scenario
+in vendor data whereby a misplaced MWO is found,
+irrelevant to the observed machine alert.
+
+
+\subsubsection{Measurements}
+Firstly, for high perspective assessment,
+we validate the model candidates using a
+synthesized macro-F1 score $F1_{macro}$. 
+Measuring the average of each triage class' harmonic mean $F1_i$ over their corresponding 
+recall $R_i$ and precision $P_i$.
+
+$$ F1_i = 2 * \frac{P_i * R_i}{P_i + R_i}$$
+
+$$ F1_{macro} = \frac{1}{N}\sum_{i=1}^{N} F1_i$$
+
+
+Secondly, to measure calibration of the model candidates probabilities, 
+we utilise the Brier Score Loss and Log Loss.
+This pertains to overconfidence and underconfidence, 
+as predictors confidence should reflect reality, as mentioned in Section~\ref{subsec:RLCD}.
+Brier Score Loss effectively measures the Mean Squared Error $MSE$ 
+of the predicted probabilities $p_i$
+and the binary ground truth $y_i \in \{1,0\}$ in our triage. 
+% MSE is quadratic! not exponential! quadratic is when the exponent is fixed to 2, whereas exponential is ^n
+Therefore, the measurement is quadratic, essentially conveying
+% Below is contrary to log loss, which penalises exponentially, exaggerating and revealing even the slightest mistakes - for super accuracy!
+accuracy of probabilities across the entire spectrum. 
+
+
+$$ Brier Score Loss = \frac{1}{N}\sum_{i=1}^{N} (p_i * y_i)^2 $$
+
+Log Loss is highly sensitive contrary to Brier Loss in error measurements, 
+penalising unaligned confidence scores exponentially. 
+This is ideal for critically assessing model candidate performance,
+exaggerating and exposing minute errors.
+
+$$ Log Loss = -\frac{1}{N}\sum_{i=i}^{N}[y_i, ]$$
+
+% https://arxiv.org/html/2610.33775v2 discusses Brier Score (BS) which is the squared distance between the prediction and outcome, we 
+% take the mean of all these MSE
+
+Extra care was taken to apply these measurements to our system-two Qwen3.5-4B,
+as \dots
+
+
+- Brier Score Loss and Log Loss measure accuracy and calibration of the probabilities ([https://arxiv.org/html/2610.33775v2] 2.3 The Calibration Problem)
+
+Challenging the model candiates with 
+matiularly crafted test cases
+
+
+
+During inference, 
+model candidates are presented with
+seen and unseen
+log phrasing, and alert phrasing. 
+
+we ran inference with unseen 
+
+Additionally, 
+
+
 - Talk about the different fault types
 - Talk about testing contextual modulation
 - Utilising Macro-F1 for assessing accuracy on all classes
 
 
 
+\section{Evaluation}
 
-\section{Experiments}
 
-% Using the test portion of the PHM alert triage dataset, 
-% we interchange three categorically distinctive model candidates
-% for the comparison.
-% These are: Laya, Kev-4B and Qwen3-4B.
-% The model candidates and their distinction are denoted in Table~\ref{tab:Models Taxonomy}.
 
+% Noticed Qwen3 Hallucinated as a re-test on a subset of same questions, qwen gave a different answer then prior
+% Maybe why it lacked behind base kev4b direct token answers
 
 % Then just discuss benchmarks
 \begin{table}[h]
@@ -529,18 +684,35 @@ Hyper Parameters
 
 
 
-\subsection{Imbalanced vs Balanced}
-Considering discussions from
-https://www.mdpi.com/2076-3417/15/9/4898
-We trained and tested Laya on an imbalanced version of the dataset, 
-naturally when using real-world data, 
-this can be the case
-without upsampling such as SMOTE 
-or downsampling majority classes. 
+% \subsection{Imbalanced vs Balanced}
+% Considering discussions from
+% https://www.mdpi.com/2076-3417/15/9/4898
+% We trained and tested Laya on an imbalanced version of the dataset, 
+% naturally when using real-world data, 
+% this can be the case
+% without upsampling such as SMOTE 
+% or downsampling majority classes. 
 
 
 
 \section{Discussion}
+
+
+
+% \subsection{Dataset}
+% Initially, we validated 
+% the synthetically generated dataset,
+% identifying lexical cues; 
+% Ideally, the predictors will be 
+
+% Evaluations from Explorartory Data Analysis
+% consisted of a logistic regression 
+% on the generated dataset 
+% token importance 
+
+
+
+
 \subsection{A comparison between System-One and System-Two}
 % REFERENCE THE RESULTS IN HERE:
 
@@ -552,7 +724,7 @@ Natural language processing requires a thorough understanding of the complexitie
 such as syntax, pragmatics, semantics. These complexities present ambiguity. For example, when judging 
 the validity of a machine PHM alerts using qualitative data, language processing such as pragmatic inference 
 is required, to deduce the implicit meanings behind the statistics and diagnostics reports. Additionally, to 
-map external information such as the machines historical maintenance logs into this judgment, contextual
+map external information such as the machines historical maintenance logs into this judgement, contextual
 modulation is required whereby external facts influence the semantic weight behind specific words and phrases, 
 such as reframing “critical failure” to “a known reoccurring benign fault”. 
 Natural language processors are typically employed for this task, utilising positional encoding and self-attention mechanisms 
@@ -601,9 +773,8 @@ Several Limitations bound the conclusions...
 
 - Purely synthetically generated dataset - No referencing from real-world samples, purely hypothetical scenarios. Will not capture All/naturally occurring maintenance work orders
 
-- We do not test state of the art sys2 models, we test kev-4B (qwen4b backbone) vs qwen4b raw with autoregression
+- We do not test state of the art sys2 models, we test kev-4B (qwen4b backbone) vs qwen4b raw with CoT
 
-% Qwen3 Hallucinated
 % on a subset rerun, giving different answers then before for the same scenario
 
 \newpage
