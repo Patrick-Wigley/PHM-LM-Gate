@@ -4,6 +4,7 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{tabularx}
+\usepackage{amssymb}
 
 \title{A Novel PHM Alert Triage - Benchmarking System One Models for Technical Language Processing}
 \author{Patrick Wigley, Harry Yu}
@@ -105,8 +106,8 @@ small judgement at hand.
 
 
 % 5. An opening for System-One - LLMs are far to slow and energy inefficient for small triage tasks,
-Since Typesafe released Jev on the 25th September 2026, 
-system-one models have been emerging,
+Since Typesafe released their system one model Jev on the 25th September 2026, 
+open-sourced reproductions have been emerging hastily,
 exhibited exceptionally efficient decision and routing task execution.
 These models show a promising compatibility within automation, 
 attributable to their restrictive token generation; 
@@ -185,7 +186,7 @@ Particularly, suppression by design and conditionality
 enables a logically-based alarming system 
 with a generic description.
 This standard pertains to alarm flooding,
-which often occurs on benign planned operating states,
+which often occurs on benign planned operational state transitions,
 such as startups, shutdown, batch phases and different feedstock.
 % Automated relabelling (Rather then suppression)
 Information linking is another procedure discussed, 
@@ -199,12 +200,12 @@ on the event an alarm is triggered
 % Maintenance logs as a knowledge source (and include noise problems)
 Vendors technical, operational, and machinery metadata,
 pose a significant resource 
-within PHM and CBM applications.
+within PHM and Conditional Based Monitoring applications.
 Especially, maintenance related metadata, 
 such as Maintenance Work Orders (MWO).
 Since the release of the optimised transformer architecture, 
 yielding dramatic advancements in the computers' ability to interpret human language, 
-modern related literature motivates the inclusion of the assets qualitative data,
+modern predictive maintenance literature motivates the inclusion of the assets qualitative data,
 for supporting and providing predictions,
 using NLP tools
 % Leveraging TLP
@@ -248,27 +249,30 @@ with the complement of the corresponding machine's maintenance data.
 % System one recent applications and success
 % This might be too much here? TODO - How are the probabilities heads attached, where are they attached? NOT JUST ENCODERS CAN HAVE DECODER BASED SYS1
 System-One, the focus technology for this study,
-is very novel yet
-already found in literature,
-for benchmarks, evaluations and applications in alternate domains:
-%sys1 are crap for decision making where reasoning is required
+is a very novel yet,
+highly captivating technology.
+Literature already presents applications
+of system-one as a gating mechanism within alternate domains
+such as patient triage \cite{Sys1PatientTriage},
+cyber-security triage \cite{basciano2026lookdecisionmodelsmalware}
+and wireless network control \cite{Sys1NetworkingControl}
 
 
-% Patient triage \cite{Sys1PatientTriage}, 
-Industrial benchmarks reveal system one models matching the accuracy of frontier system-two models,
-in a fraction of the time, 
-yielding an alternative with lower token expenditure and latency.
+% % Patient triage \cite{Sys1PatientTriage}, 
+% Industrial benchmarks reveal system one models matching the accuracy of frontier system-two models,
+% in a fraction of the time, 
+% yielding an alternative with lower token expenditure and latency.
 
 
-Which proved to increase accuracy when fused with predictors
-Additional research applies calibrated system-one models 
-for security triage,
-defensive prompt-injection mechanisms, 
-agenetic action gating 
-and static malware detection.
-\cite{basciano2026lookdecisionmodelsmalware}
+% Which proved to increase accuracy when fused with predictors
+% Additional research applies calibrated system-one models 
+% for security triage,
+% defensive prompt-injection mechanisms, 
+% agenetic action gating 
+% and static malware detection.
+% \cite{basciano2026lookdecisionmodelsmalware}
 
-Though system-one models are fast and efficient, 
+Though system-one models prove to be fast and efficient, 
 literature diagnoses limitations with question phrasing:
 Criteria option order have an undesirable influence 
 on decisions, as \cite{basciano2026lookdecisionmodelsmalware} 
@@ -407,15 +411,15 @@ is decoder based, with Qwen3.5 backbone,
 % causal: Attention is unidirectional - A word can only look backwards at predessor words, (cannot see future words)
 with a causal self-attention mechanism (masked).
 We selected the Kev-4B variant, possessing a parameter size of 4B, and a context window size of 8192 tokens.
-Laya is built and released by engineers at ConvAI Innovations, also available in public domain under apache-2.0, 
-weights can be pulled from Hugging Face \cite{laya-docs}
-is encoder-based,
+Laya is built and released by engineers at ConvAI Innovations, also available in public domain under apache-2.0 licensing, 
+weights can be pulled from Hugging Face \cite{laya-docs}.
+Laya backbone is purely encoder-based,
 with a bi-directional self-attention mechanism (unmasked),
 allowing tokens to communicate forwards and backwards. 
 Laya has two standard encoder bases:
 (i) ModernBERT being the purely English variant with 2T training tokens, 
 (ii) mmBERT, a multilingual variant covering 1800 languages, with 3T+ training tokens. 
-We selected the Laya-English variant, as our generated dataset is purely written in English language. 
+We selected the Laya-English variant, as our generated dataset is written entirely in English language. 
 This particular model variant has a parameter size of 421M, and a context window size of 512 tokens. 
 
 
@@ -440,7 +444,7 @@ with the corresponding truth label $y$.
 Table~\ref{tab:Models Taxonomy} summarises the architecture behind 
 selected model candidates and training recipes. 
 Section~\ref{subsec:LoRA} and Section~\ref{subsec:RLCD} discusses training recipes 
-and our hyperparameter configurations used within this study.
+and the hyperparameter configurations used within this study.
 
 
 
@@ -460,31 +464,28 @@ and our hyperparameter configurations used within this study.
 \end{table}
 
 
+We benchmark base forms of Laya and Kev, and their finetuned variations, 
+and the base-form of Qwen3-4B, pulling weights from Hugging Face \cite{Qwen3.5-4B-Base}.
+% Not fair - Need to train the system-two model also. And ideally use another system-two model
+For the training, evaluation and testing
+we utilised
+the Tesla T4 GPUs
+available on Kaggle,
+possessing 14GB VRAM,
 
 % What is the level of noise within the dataset?
 
-Structurally, the training dataset was manipulated
-to fit training schemas for Laya, and Kev
-retaining same data, 
-though accounting for 
+Structurally, the training dataset was designed
+to fit the necessitating training schemas for system-one models such as Laya, and Kev.
 %and OpenJev and others if wish...
-the necessitating structure consisting of state, question and expected (or gold) 
-pairs for each training sample.
+Each test same consists of, state, question and expected (or gold) pairs.
 
 
 % selected models is to determine speed and accuracy performance 
 % using system-one models with different backbones from the BART architecture,
 % contrary to a generic system-two possessing auto-regression. 
 
-We include base forms of Laya and Kev, and their finetuned variations, 
-and we include a system-two model,
-% Not fair - Need to train the system-two model also. And ideally use another system-two model
-out-the-box Qwen3-4B model. 
-For the training, evaluation and testing
-we utilised
-the Tesla T4 GPUs
-available on Kaggle,
-possessing 14GB VRAM,
+
 
 
 \subsubsection{LoRA: Low Rank Adapters}
@@ -570,9 +571,9 @@ R2 Regulation with weight decay of 0.05 \dots
 % talk training times,
 
 
-\subsection{Benchmarking}
+\subsection{Evaluation Schema}
 
-\subsubsection{Test}
+\subsubsection{Tasks}
 The variation enables a comprehensive insight into performances
 amongst the alternative architectures; 
 As our benchmark is not primarily a measurement
@@ -583,25 +584,46 @@ the ?semantical? dynamics within the MWO and Alert triage problem,
 
 
 % TODO - Rerun benchmark with: 
-% 50 new tests with edge cases described in paragraph below
 % GET ALL DATA - Get all results ESPECIALLY PROBABILITIES! conf AND answer conf and everything else.
+% 50 new tests with edge cases described in paragraph below
 
 Further testing on the models
 relevant selectivity during contextual modulation 
-is evaluated utilising 
-50 deliberately crafted 
+is evaluated with 
+5 deliberately crafted 
 edge cases. 
 We challenge the model candidates with the following scenarios:
 (i) Machine data leakage, a highly likely scenario
 in vendor data whereby a misplaced MWO is found,
 irrelevant to the observed machine alert.
+(ii) Unsure tonality, whereby an engineer or LLM who wrote a log,
+wrote with lack of conviction, e.g. "Maybe", "Possibly", "I think". 
+% reword this line
+Which should not be taken into account at full.
+(iii) Log contradiction, with MWO for a machine's ongoing fault consisting of 
+both benignly annotated logs and acutely annotated logs;
+% Make sure to evaluate this presedence
+Enabling a measurement of precedence, as the latest MWO 
+in the timeline would take priority, if labelled acutely after previously being labelled benignly,
+the model should escalate the alert, and vice versa.  
+% Failing these means the models need further refinement to understand criticallity of the machine at hand
+(iv) Machine ID range, where a maintenance log declare the observation of a benign fault, 
+existing on multiple machines as a range: $ M_{range} = \{M_i \in \mathbb{Z} | a \le M_i \le b\} $, 
+$a$ being first, $b$ being the last.
+(v) Implicit wording, where a fault is described benignly but with an alternate alias to the alert.
+Such as domain mapping between direction and predefined axis'.
+This measures the models' domain knowledge, removing lexical matching.
+Due to axial definition inconsistency, 
+we initially give the models the machines axial definitions (e.g. x is horizontal, y is vertical, z is axial);
+As this information could be found within the machine's metadata.
+
 
 
 \subsubsection{Measurements}
 Firstly, for high perspective assessment,
 we validate the model candidates using a
 synthesized macro-F1 score $F1_{macro}$. 
-Measuring the average of each triage class' harmonic mean $F1_i$ over their corresponding 
+Measuring the average over the binary class' harmonic mean $F1_i$ over their corresponding 
 recall $R_i$ and precision $P_i$.
 
 $$ F1_i = 2 * \frac{P_i * R_i}{P_i + R_i}$$
@@ -622,42 +644,55 @@ Therefore, the measurement is quadratic, essentially conveying
 accuracy of probabilities across the entire spectrum. 
 
 
-$$ Brier Score Loss = \frac{1}{N}\sum_{i=1}^{N} (p_i * y_i)^2 $$
+% https://arxiv.org/html/2610.33775v2 discusses Brier Score (BS) & Log Loss which is the squared distance between the prediction and outcome
+% And the difference between the penalty scores. Their Figure 1: Penalty profiles explains the scalability really well.
+% Bare in mind, in their example they demonstrate the brier & log loss for each probability & outcome pair. We are doing the exact same but averaging this.
+
+$$ Brier Score_{avg} = \frac{1}{N}\sum_{i=1}^{N} (p_i * y_i)^2 $$
 
 Log Loss is highly sensitive contrary to Brier Loss in error measurements, 
 penalising unaligned confidence scores exponentially. 
 This is ideal for critically assessing model candidate performance,
-exaggerating and exposing minute errors.
+exaggerating and exposing minute errors. 
+$Log Loss(p_i, y_i)$ measures the negative log likelihood of the ground truth given the predicted probability. \cite{HitchHikersGuide}
 
-$$ Log Loss = -\frac{1}{N}\sum_{i=i}^{N}[y_i, ]$$
 
-% https://arxiv.org/html/2610.33775v2 discusses Brier Score (BS) which is the squared distance between the prediction and outcome, we 
+$$ Log Loss_{avg} = \frac{1}{N}\sum_{i=i}^{N}-[y_i log(p_i) + (1 - y_i) log(1 - p_i)]$$
+
+The sign is inverted for each negated log result, and averaged.
+
+
+
+% Useful Information:
+% https://www.google.com/search?client=ubuntu-sn&channel=fs&udm=50&sxsrf=AKL5yDgBK3YXczn2QpU31wCo3j_e9GGY2g%3A1796168793185&ved=0CAEQ2_wOahcKEwjgpo7c0LOYAxUAAAAAHQAAAAAQPA&mstk=AUtExfD1wY859t-gQ8BscluVxhjyCvmrH3knwG0eCQ4GfpgMEgENfFj--yCnQbbdNDWHamPqjxcGgm2ysZ0oe14LN-9hFrKtMu06R6DEWg1oxoo7Qcx5EKNzSQRHlVMo04gtOgF9L4GwOH4CDBqHWr7GAs1q5eMKSSA8FXPz0RAPPo_7UKdoUUkDwk2Og27fU1uj2sOiq5Xg8Imcq2aOrHj06g3r_uAlRPz0FF7_A9Zc5wV7KqZn9s7r70iVni2197qAgoLVi43uPfevd0nPQlKcYvx2yrEax6M7OTcba-oW2Ew-C_kMcinzzPieW44HalRaTPrUG5JeY8xcZzD80wO2EmnrDEn5Y9E3SSWEmndI1ThfUkkqW0JIRs78vIBbtmkojJ3dUUZsom3HtQrzjW0QouFQMBd4fFxdpg&mtid=WVwPa9W7GczjhbIPvryZsQs&csuir=1&aep=26&q=what+does+macro+f1+measure
+
 % take the mean of all these MSE
 
-Extra care was taken to apply these measurements to our system-two Qwen3.5-4B,
-as \dots
+% To apply calibration measurements to our system-two model qwen
+% Extra care was taken to apply these measurements to our system-two Qwen3.5-4B,
+% as \dots
 
 
-- Brier Score Loss and Log Loss measure accuracy and calibration of the probabilities ([https://arxiv.org/html/2610.33775v2] 2.3 The Calibration Problem)
+% - Brier Score Loss and Log Loss measure accuracy and calibration of the probabilities ([https://arxiv.org/html/2610.33775v2] 2.3 The Calibration Problem)
 
-Challenging the model candiates with 
-matiularly crafted test cases
-
-
-
-During inference, 
-model candidates are presented with
-seen and unseen
-log phrasing, and alert phrasing. 
-
-we ran inference with unseen 
-
-Additionally, 
+% Challenging the model candiates with 
+% matiularly crafted test cases
 
 
-- Talk about the different fault types
-- Talk about testing contextual modulation
-- Utilising Macro-F1 for assessing accuracy on all classes
+
+% During inference, 
+% model candidates are presented with
+% seen and unseen
+% log phrasing, and alert phrasing. 
+
+% we ran inference with unseen 
+
+% Additionally, 
+
+
+% - Talk about the different fault types
+% - Talk about testing contextual modulation
+% - Utilising Macro-F1 for assessing accuracy on all classes
 
 
 
@@ -671,15 +706,50 @@ Additionally,
 % Then just discuss benchmarks
 \begin{table}[h]
     \centering
-    \begin{tabular}{c c}
-        Model & Score \\
+    \begin{tabular}{c c c}
+        Model &             Macro F1  & latency (s)  \\
         \hline
-        Laya-Base & score \\
-        Laya-Finetuned & score \\
+        Kev-Finetuned &     0.93      & 2.08  \\
+        Laya-Finetuned &    0.70      & 0.04  \\
+        Qwen3.4B-Base &     0.69      & 63.7  \\
+        Kev-Base &          0.65      & 1.94  \\
+        Laya-Base &         0.34      & 0.04  \\
         
     \end{tabular}
-    \caption{Benchmarks - PHM-Triage Gating}
+    \caption{Macro F1 and Latency - Normal Benchmark}
 \end{table}
+
+
+We saw dramatic improvements after finetuning, 
+proving the distillation worked, for understanding
+the selective triage problems.
+Laya Finetuned on 4 epochs matched that of 
+Qwen3.4B-Base, a much larger model with CoT capabilities. 
+Evidently the finetuned Kev-4B prevailed
+within our PHM alert triage scenario;
+Scoring a macro F1 of 0.93, 
+and expectedly in a fraction of the time contrary to the system-two candidate.
+Although, MWO, operational logs and general qualitative data found within a vendors database
+are not naturally restricted to commonality.
+Comparing model performances during inference with challenging edge-cases revealed a collapse in domain coherency.
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c c c}
+        Model &             Macro F1  & latency (s)  \\
+        \hline
+        Kev-Finetuned &     0.69      & 1.61  \\
+        Laya-Finetuned &    0.40      & 0.04  \\
+        Qwen3.4B-Base &     0.73      & 73.10 \\
+        Kev-Base &          0.71      & 1.47  \\
+        Laya-Base &         0.43      & 0.04  \\
+        
+    \end{tabular}
+    \caption{Macro F1 and Latency - Edge Cases}
+\end{table}
+Finetuned model candidates reverted to chance performance,
+lacking the appropriate discriminative capabilities required for 
+the versatile maintenance logs, possessing unseen deeper reasoning requirements 
+for successive contextual modulation.
 
 
 
