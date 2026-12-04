@@ -18,9 +18,14 @@
 \begin{abstract}
 A vendors maintenance and machine metadata is rich with insights and intuition regarding the machine's current state.
 Considering the emergence of system-one decision models, and the long-lasting nuance of highly frequent 
-false alarms in prognosis and health management, we challenge the application of a system-one decision models for machine 
-alert triage. This study reveals the novelty and many challenges system-one models face as technical language processing 
-classifiers.
+false alarms in prognosis and health management (PMH), we challenge the application of a system-one decision models for 
+in a novel prototype performing machine PHM alert triage. 
+This study reveals the challenges system-one models face as technical language processing 
+classifiers. Benchmarks using a synthetically generated dataset of PHM alerts and the corresponding machine's maintenance data,
+revealed the potential behind system-one architecturally based natural language processors,
+with a strong adaptability to our dataset, after training. Although, the finetuned models failed to extrapolated on stress tests during  inference. 
+The aim for this paper is to provide an opening for future investigations exhibiting a wider variation of testing candidates,
+and real-world vendor maintenance and machine PHM alerts data.
 \end{abstract}
 
 
@@ -141,12 +146,14 @@ the suitability.
 
 
 \subsection{Contributions}
-1. A first look into system one models for PHM alert triage
+1. A first look into system one models for PHM alert triage, 
+providing a novel ideology for alarm-flood mitigation using qualitiative maintenance data.
 
-2. Benchmark different system one models and a system-two model on a synthetic dataset for contextual modulation amongst
+2. Benchmark alternate system-one architectures and a system-two model 
+using a synthetic dataset for contextual modulation between
 machine maintenance logs and alerts.
 
-3. A measure of generalisability and adaptability when running inference on unseen TLP
+3. A measure of generalisability and adaptability when running inference with edge-cases.
 
 
 
@@ -698,8 +705,6 @@ The sign is inverted for each negated log result, and averaged.
 
 \section{Evaluation}
 
-
-
 % Noticed Qwen3 Hallucinated as a re-test on a subset of same questions, qwen gave a different answer then prior
 % Maybe why it lacked behind base kev4b direct token answers
 
@@ -714,24 +719,48 @@ The sign is inverted for each negated log result, and averaged.
         Qwen3.4B-Base &     0.69      & 63.7  \\
         Kev-Base &          0.65      & 1.94  \\
         Laya-Base &         0.34      & 0.04  \\
-        
+        \hline
     \end{tabular}
+    \centering
+    \begin{tabular}{c c c}
+        Model &             Brier Loss & Log Loss \\
+        \hline
+        Kev-Finetuned &     0.0683     & 25.0325  \\
+        Laya-Finetuned &    0.2199     &  1.2224  \\
+        Kev-Base &          0.1844     &  1.2812  \\
+        Laya-Base &         0.2746     &  0.6958  \\
+    \end{tabular}
+        
     \caption{Macro F1 and Latency - Normal Benchmark}
 \end{table}
 
-
 We saw dramatic improvements after finetuning, 
-proving the distillation worked, for understanding
-the selective triage problems.
-Laya Finetuned on 4 epochs matched that of 
+provided the distilled training dataset.
+Finetuned candidates advanced their understanding
+for the selective triage problems.
+Laya Finetuned on 4 epochs matched
 Qwen3.4B-Base, a much larger model with CoT capabilities. 
 Evidently the finetuned Kev-4B prevailed
 within our PHM alert triage scenario;
 Scoring a macro F1 of 0.93, 
 and expectedly in a fraction of the time contrary to the system-two candidate.
-Although, MWO, operational logs and general qualitative data found within a vendors database
-are not naturally restricted to commonality.
-Comparing model performances during inference with challenging edge-cases revealed a collapse in domain coherency.
+Additionally, the brier score reflects Kev-4B's exceptionally high confidence on familiar phrasing;
+Log loss revealed Kev-4B's overconfidence, as for the minority predictions Kev-4B got wrong, 
+the probabilities were entirely one-sided, 
+indicating a lack of appropriate calibration.
+
+During inference, the finetuned variants of Kev and Laya
+performed synonymously to their baselines. 
+Indicating no real-world adaptation
+and reasoning capabilities outside the scope of training.
+Specifically, further investigations behind the performance of the top performer Kev-Finetuned during edge-case inference
+revealed deficiencies in chronological ordering and precedence. 
+
+
+% Over confidence is not good. 
+
+
+
 \begin{table}[h]
     \centering
     \begin{tabular}{c c c}
@@ -742,16 +771,27 @@ Comparing model performances during inference with challenging edge-cases reveal
         Qwen3.4B-Base &     0.73      & 73.10 \\
         Kev-Base &          0.71      & 1.47  \\
         Laya-Base &         0.43      & 0.04  \\
-        
     \end{tabular}
+    \centering
+    \begin{tabular}{c c c}
+        Model &             Brier Loss & Log Loss \\
+        \hline
+        Kev-Finetuned &     0.3019     &  16.017  \\
+        Laya-Finetuned &    0.3519     &  0.9896  \\
+        Kev-Base &          0.1769     &  1.1927  \\
+        Laya-Base &         0.2576     &  0.7435  \\
+    \end{tabular}
+        
     \caption{Macro F1 and Latency - Edge Cases}
 \end{table}
-Finetuned model candidates reverted to chance performance,
-lacking the appropriate discriminative capabilities required for 
-the versatile maintenance logs, possessing unseen deeper reasoning requirements 
-for successive contextual modulation.
 
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{media/edgecase_kevFT.png}
+    \caption{Kev-4B Edge-case Performances (Correct vs Incorrect)}
+    \label{fig:Kev-4B Edge-case Performances (Correct vs Incorrect)}
+\end{figure}
 
 
 % \subsection{Imbalanced vs Balanced}
@@ -768,6 +808,33 @@ for successive contextual modulation.
 \section{Discussion}
 
 
+Although the synthetically generated dataset is limited,
+this study established a proof-of-concept framework,
+to explore the feasibility for system-one models in the application of PHM triage.
+
+% Discussion talk
+The system-one models when finetuned proved capable of grasping an understanding behind 
+the technical language and domain-specific semantics.
+Although, generalisability and extrapolation still remains a challenge;
+As MWO, operational logs and general qualitative data found within a vendors' database
+are not naturally restricted to commonality, the NLP will be faced with a multitude of unexpected reasoning tasks
+outside the bounds of training where the explicit and limited rules were instilled.
+Investigating model performances during inference with challenging edge-cases revealed the collapse in domain-specific semantics.
+Finetuned model candidates reverted to chance performance,
+lacking the appropriate discriminative capabilities required for 
+the versatile maintenance logs, possessing unseen deeper reasoning requirements 
+for successive contextual modulation. 
+
+- Discuss distillation and how others use this typically with system one
+
+% Laya may struggle,
+% generalisation is critical, 
+% especially considering that
+% typically, training data on PHM systems are severely imbalanced, favouring normal operating data samples
+
+% Kev and other models training via means of LoRA may preveal, retaining prior knowledge and terminology
+
+
 
 % \subsection{Dataset}
 % Initially, we validated 
@@ -781,38 +848,63 @@ for successive contextual modulation.
 % token importance 
 
 
-
-
-\subsection{A comparison between System-One and System-Two}
 % REFERENCE THE RESULTS IN HERE:
 
 % Mostly, this is my own words. Discussing NLP, small bit regarding the BART architecture,
 % Not really massively relevant as a whole
 % Could take some elements from this paragraph out, 
 % espically the CoT, As I test sys1 vs an autoregressive (CoT) sys2
-Natural language processing requires a thorough understanding of the complexities in linguistics, 
-such as syntax, pragmatics, semantics. These complexities present ambiguity. For example, when judging 
-the validity of a machine PHM alerts using qualitative data, language processing such as pragmatic inference 
-is required, to deduce the implicit meanings behind the statistics and diagnostics reports. Additionally, to 
-map external information such as the machines historical maintenance logs into this judgement, contextual
-modulation is required whereby external facts influence the semantic weight behind specific words and phrases, 
-such as reframing “critical failure” to “a known reoccurring benign fault”. 
-Natural language processors are typically employed for this task, utilising positional encoding and self-attention mechanisms 
-including the Query, Key and Value projection matrices, discussed in the original All You Need Is Attention []. 
-This technique is what effectively allows tokens within the corresponding sequence to communicate
-their meanings and relations amongst one another, linguistically. 
-Furthermore, decoders (GPT-based architectures) enable auto-regression, effectively granting models the ability to 
-apply a Chain of Thought (CoT), generating decisions, free-text and then reiterate over its own said decisions, 
-effectively enabling a multi-pass configuration; 
-This architecture is often referred to as system two.
-Although, for trivial NLP tasks, such as our PHM alert triage scenario, excessive 
-computation, token generation and CoT can be wasteful and often disproportionate to the small instinctive judgment at hand. 
-Especially if classification is for example, a simple matter of 
-determining if historical maintenance logs mention this recurring fault being benign
-due to an existing, known benign temporal recondition to the machines' setup. 
+% Natural language processing requires a thorough understanding of the complexities in linguistics, 
+% such as syntax, pragmatics, semantics. These complexities present ambiguity naturally which can 
+% trip up a well trained NLP, as portrayed in our edge-cases. 
+
+
+% the validity of a machine PHM alerts using qualitative data, language processing such as pragmatic inference 
+% is required, to deduce the implicit meanings behind the statistics and diagnostics reports. 
+
+
+% Additionally, to 
+% map external information such as the machines historical maintenance logs into this judgement, contextual
+% modulation is required whereby external facts influence the semantic weight behind specific words and phrases, 
+% such as reframing “critical failure” to “a known reoccurring benign fault”. 
+% Natural language processors are typically employed for this task, utilising positional encoding and self-attention mechanisms 
+% including the Query, Key and Value projection matrices, discussed in the original All You Need Is Attention []. 
+% This technique is what effectively allows tokens within the corresponding sequence to communicate
+% their meanings and relations amongst one another, linguistically. 
+% Furthermore, decoders (GPT-based architectures) enable auto-regression, effectively granting models the ability to 
+% apply a Chain of Thought (CoT), generating decisions, free-text and then reiterate over its own said decisions, 
+% effectively enabling a multi-pass configuration; 
+% This architecture is often referred to as system two.
+% Although, for trivial NLP tasks, such as our PHM alert triage scenario, excessive 
+% computation, token generation and CoT can be wasteful and often disproportionate to the small instinctive judgment at hand. 
+% Especially if classification is for example, a simple matter of 
+% determining if historical maintenance logs mention this recurring fault being benign
+% due to an existing, known benign temporal recondition to the machines' setup. 
 %Moved from literature review, the identified problem domain extends this paragraph
 
 % Could mention this being model & vendor agnostic here - if it is? 
+
+
+\subsection{Limitations}
+
+Several limitations bound the conclusions.
+Firstly, our testing environment is deprived of highly versatile test cases,
+prevalent in real-world vendor data. 
+This is due to a minority of defined test cases,
+developed by Claude Sonnet 5.5, reused throughout training.
+Additionally, due to hardware constraints, Qwen3.5-4B was not trained any further beyond the out-the-box, frozen weights.
+Thus, presenting an unfair adaptation advantage between the system-one and system-two candidates.
+
+
+Due to the aforementioned, methodological limitations, results in this study lack appropriate empirical support, 
+warranting further investigations.
+
+- We do not test state of the art sys2 models, we test kev-4B (qwen4b backbone) vs qwen4b raw with CoT
+
+- Purely synthetically generated dataset - No referencing from real-world samples, purely hypothetical scenarios. Will not capture All/naturally occurring maintenance work orders
+
+
+
 
 
 \subsection{Future Work}
@@ -822,28 +914,21 @@ A more practical application would be a relabelling rather than a dismissal of a
 Attaching relevant MWOs to an alert would suffice for pointing engineers to the potential root-cause described 
 within the vendors messy textual data. 
 
+Although the system-one models struggled during inference, 
+Their speed, minimal energy consumption, and their ability to learn rule-based 
+triage execution, given there are plentiful training samples, 
+exemplify an optimised component designed for high-frequent alert flooding mitigation.
+
+Future investigations could be seen utilising real-world vendor data,
+including hard contextual modulation tasks, and a surplus of irrelevant noise.
+Additionally, the investigations for the improvements when using knowledge-graphs 
+for reducing irrelevancy and ambiguous complexities for the NLP
+
+% this paper serves as a motivation for applicability of system-one 
+% in PHM triage.
 
 
-\subsection{Latency}
 
-\subsection{Generalisation}
-Laya may struggle,
-generalisation is critical, 
-especially considering that
-typically, training data on PHM systems are severely imbalanced, favouring normal operating data samples
-
-Kev and other models training via means of LoRA may preveal, retaining prior knowledge and terminology
-
-
-\subsection{Limitations}
-
-Several Limitations bound the conclusions...
-
-- Versatility of TLP 
-
-- Purely synthetically generated dataset - No referencing from real-world samples, purely hypothetical scenarios. Will not capture All/naturally occurring maintenance work orders
-
-- We do not test state of the art sys2 models, we test kev-4B (qwen4b backbone) vs qwen4b raw with CoT
 
 % on a subset rerun, giving different answers then before for the same scenario
 
@@ -851,6 +936,6 @@ Several Limitations bound the conclusions...
 
 \bibliographystyle{plain}
 \bibliography{references}
-https://arxiv.org/html/2407.06023v3
+
 
 \end{document}
